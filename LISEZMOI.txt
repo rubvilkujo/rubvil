@@ -1,0 +1,101 @@
+RUBVIL — SITE PORTFOLIO
+=======================
+
+OUVRIR LE SITE
+  Double-clique sur index.html (aucune installation).
+  Pour le mettre en ligne : envoie TOUT le dossier chez ton hébergeur (Netlify, GitHub Pages, OVH…).
+
+COMMENT CHANGER UN FICHIER (glisser-déposer)
+  Tout se trouve dans le dossier "media" :
+
+  media/fond/fond.mp4        → la vidéo de fond (accueil + pages projet)
+  media/fond/poster.jpg      → image affichée avant que la vidéo démarre
+  (media/fond/ : vidéo + image d'attente. Les pages WORK et INFO utilisent aussi la vidéo.)
+
+  media/projets/<projet>/carte.jpg     → image de la carte sur la page WORK
+  media/projets/<projet>/fenetre.jpg   → image de la grande fenêtre à droite (page projet)
+  media/projets/<projet>/fond.jpg      → (facultatif) image de fond de la page projet à la place de la vidéo
+                                         (Oakley en a une ; ajoutes-en une dans un autre projet puis lance mettre-a-jour)
+  media/projets/<projet>/galerie/      → les images du bas de la page projet
+  Projets : oakley, rombaut, break-that, s3xy
+
+  1) REMPLACER un fichier : glisse ton nouveau fichier dans le dossier en gardant EXACTEMENT
+     le même nom (ex. carte.jpg) et en le laissant écraser l'ancien. Rien d'autre à faire.
+     Garde la même extension (.jpg → .jpg). Si ton fichier est un .png, renomme-le .jpg
+     ne suffit pas : utilise l'étape 2.
+  2) AJOUTER / SUPPRIMER une image de galerie, ou changer d'extension (png, webp, mov…) :
+     fais-le dans le dossier, puis lance
+        Mac     : double-clic sur  mettre-a-jour.command
+                  (la 1re fois, si macOS refuse : clic droit > Ouvrir)
+        Windows : double-clic sur  mettre-a-jour.bat
+     Les images de galerie s'affichent par ordre de nom (01.jpg, 02.jpg, 03.jpg… 10.jpg).
+     Les 2 / 5 premières suivent la mise en page de ta maquette ; les suivantes s'ajoutent
+     en dessous, sur 2 colonnes.
+
+COMMENT CHANGER UN TEXTE OU UN LIEN
+  Ouvre site.js avec un éditeur de texte (TextEdit en mode texte brut, Notepad, VS Code).
+  Tu y trouves : email, texte de la page INFO, titres des cartes, textes de chaque projet,
+  liens YouTube (champ "youtube"), position des cartes de la page WORK.
+  Pour afficher la carte "LAST PROJECT" de l'accueil : showLastProject: true
+
+CE QUI A ÉTÉ FAIT
+  - Survol sur tous les onglets, le logo, les cartes, le son, les boutons et les liens.
+  - Page WORK : chaque carte se déplace (glisser) ; un clic (sans déplacer) lance un zoom
+    de 300 ms, linéaire vers la fenêtre de droite de la page projet.
+  - Son : muet au chargement ; le bouton en haut à droite coupe / active le son.
+    À sa gauche, le bouton pause arrête / relance la vidéo de fond.
+  - Transitions : fondu, puis la fenêtre, puis le reste de la page en cascade.
+  - CONTACT : ouvre un pop-up qui prépare un mail vers rubvil@icloud.com.
+  - S3XY et BREAK THAT : lecteur YouTube intégré + bouton "VOIR SUR YOUTUBE".
+
+FOND UNI
+  Les pages Break That et S3XY ont un fond uni #1A2023. Pour remettre la vidéo sur l'une d'elles,
+  supprime  bg: "plain",  dans site.js ; pour y mettre une image, ajoute media/projets/<projet>/fond.jpg.
+
+NAVIGATION ENTRE PROJETS
+  Sur les pages projet, deux boutons en bas de l'écran : << projet précédent, >> projet suivant
+  (ordre : Oakley, Rombaut, Break That, S3XY ; masqués aux deux extrémités).
+
+VIDÉO DANS UNE FENÊTRE PROJET
+  Si un dossier projet contient un fichier  video.mp4  (media/projets/<projet>/video.mp4),
+  la fenêtre de droite lit cette vidéo (auto, muette, en boucle) au lieu de l'image, et les boutons
+  pause / muet la commandent ; la vidéo de fond est alors figée. Après ajout, lance mettre-a-jour.
+  Pour l'instant : Rombaut.
+
+MENU
+  Sur les pages projet, le header (RUBVIL / WORK / INFO / CONTACT) disparaît quand on descend et revient
+  quand on remonte. À sa place apparaît un bouton menu (4 carrés) : un clic fait réapparaître le header
+  à sa place d'origine (en cascade) ; il disparaît de nouveau dès qu'on redescend.
+
+PAGE WORK : CARROUSEL 3D
+  Les vignettes défilent horizontalement, une par cran : molette/trackpad, glisser à la souris,
+  flèches gauche/droite, ou clic sur une vignette latérale pour la centrer. Un clic sur la vignette
+  centrale ouvre le projet avec le zoom.
+
+LÉGENDES DU CARROUSEL
+  La légende sous la vignette centrale se modifie dans site.js (champ "caption" de chaque projet).
+
+FOND DE LA PAGE WORK
+  Le fond suit la vignette centrale : Rombaut et Break That jouent leur vidéo (dans la vignette et en fond),
+  Oakley et S3XY affichent leur image recadrée. Pause et muet commandent le fond en cours.
+  Vidéo de vignette : "video.*" du dossier du projet (comme Rombaut) ou, si la fenêtre du projet
+  utilise YouTube, "carte-video.mp4" (cas de Break That). Lance "mettre-a-jour" après un ajout.
+  Le fond de la page Work est flouté (12 px) et éclairci ; seule la vidéo de la vignette sélectionnée joue
+  (elle repart du début à chaque sélection).
+
+--- Galerie vidéo / Insomnia / Info ---
+- Les fichiers de media/projets/<id>/galerie/ peuvent être des vidéos (mp4, webm, mov, m4v) : elles tournent en boucle, muettes.
+- Page Info : elle garde le fond de la page précédente. Texte dans site.js (info.title / text / location).
+- Page Contact (v27) : panneau à droite, liens Instagram et email (site.js : info.instagram, instagramUrl, email). Info et Contact peuvent être ouverts ensemble ; chaque croix ferme son panneau.
+- v28 : onglets actifs en blanc translucide partout ; croix dans la barre de la vignette du haut de chaque page projet (retour à la page Work).
+- v30 : vignettes 16:9 de Work à 80 % (work: w 679, h 382 dans site.js) ; croix des pages projet -> page Work.
+- v31 : boutons pause/son masqués sur Work (images fixes) et partout où ils sont inutiles.
+- v32 : version mobile (portrait) automatique ; en-tête masqué, ouvert par le bouton 4 carrés. Sur ordinateur, rien ne change.
+- v33 : textes à 17 px (copyright 15 px), page Info en majuscules avec présentation, Services et titres en gras.
+- v34 : voile gris sur les fonds très clairs (Break That / Di-meh sur Work et Info) ; pour un autre fond clair, ajouter veil: true au projet dans site.js.
+- v35 : textes à 15 px ; barre INFO / CONTACT (titre + croix) sur les panneaux, déplaçables à la souris/au doigt ; phrase « I spent years… » retirée.
+- Page Work (v27) : carrousel plat, croix sur la vignette sélectionnée pour revenir à l'accueil.
+- Clic sur une zone vide du fond (Work, accueil, page Rombaut, Insomnia) = pause / lecture de la vidéo de fond.
+- Insomnia : les vidéos (fenêtre et galerie) démarrent au clic (champ clickPlay dans site.js).
+- Écart vertical entre fenêtre et rangées d'images : 30 px (constante GAP dans index.html).
+- Work : vignettes et fonds en images fixes (fond flou). Onglet actif sur Work et sur fond uni : texte blanc sur blanc translucide.
