@@ -20,7 +20,7 @@ window.SITE = {
   },
 
   info: {
-    title: "RUBEN VILMEN ALIAS RUBVIL",
+    title: "RUBEN VILMEN",
     text: "Freelance visual creator working across 3D, compositing, motion design and art direction. I take an idea from first sketch to final frame, building images and moving pieces for brands and artists.",
     location: "Based in Paris, France",
     services: "Services\n\nArt direction\nCompositing\nCGI\nAI",

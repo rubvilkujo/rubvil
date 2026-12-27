@@ -155,17 +155,16 @@ body:not([data-bg="video"]):not([data-bg="work"]):not([data-ctl="1"]) #son,body:
 #infoPanel{padding-top:76px}
 #contactPanel a{border-bottom-color:#fff}
 #contactPanel a:hover{border-bottom-color:currentColor}
-.pbar{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:absolute;left:0;right:0;top:0;height:40px;border-radius:24px 24px 0 0;background:rgba(255,255,255,.40);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:15px;text-align:center;white-space:nowrap}
-.xbtn{z-index:2;position:absolute;right:12px;top:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;transition:opacity var(--ease-hover)}
+.xbtn{position:absolute;right:14px;top:12px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;transition:opacity var(--ease-hover)}
 .xbtn:hover{opacity:.6}
 .xbtn svg{width:16px;height:16px;stroke:#fff;stroke-width:9;stroke-linecap:round;fill:none;pointer-events:none}
 #infoPanel,#contactPanel{text-transform:uppercase}
-#infoPanel h2{font-size:15px;font-weight:700;line-height:27px;margin-bottom:14px}
+#infoPanel h2{font-size:17px;font-weight:700;line-height:29px;margin-bottom:14px}
 #infoPanel h2.sh{margin-top:22px;margin-bottom:14px}
 #infoPanel p+p{margin-top:22px}
-#infoPanel p{font-size:15px;line-height:27px}
+#infoPanel p{font-size:17px;line-height:29px}
 #infoPanel p.svc{white-space:pre-line;margin-top:0}
-#infoPanel .row,#contactPanel .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:0;font-size:15px;line-height:27px}
+#infoPanel .row,#contactPanel .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:0;font-size:17px;line-height:29px}
 #infoPanel a,#contactPanel a{transition:opacity var(--ease-hover);border-bottom:1px solid transparent}
 #infoPanel a:hover,#contactPanel a:hover{opacity:.65;border-bottom-color:currentColor}
 #infoPanel .row div:last-child,#contactPanel .row div:last-child{text-align:right}
@@ -269,8 +268,7 @@ body.m #infoPanel h2{font-size:34px;line-height:56px;margin-bottom:36px}
 body.m #infoPanel p{font-size:34px;line-height:60px}
 body.m #infoPanel p+p{margin-top:36px}
 body.m #infoPanel .row,body.m #contactPanel .row{font-size:34px;line-height:56px;gap:30px}
-body.m .pbar{height:70px;font-size:28px;border-radius:44px 44px 0 0}
-body.m .xbtn{right:14px;top:7px;width:56px;height:56px}
+body.m .xbtn{right:26px;top:24px;width:64px;height:64px}
 body.m .xbtn svg{width:30px;height:30px}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
@@ -413,17 +411,16 @@ $("#logo").textContent=S.logo;
 $("#mSub").textContent=S.email;
 (function(){
   var i=S.info,p=$("#infoPanel");
-  p.innerHTML='<div class="pbar">INFO</div><h2></h2><p></p><p></p><h2 class="sh"></h2><p class="svc"></p>'+'<button type="button" class="xbtn" aria-label="Close"><svg viewBox="0 0 100 100"><path d="M14 14L86 86M86 14L14 86"/></svg></button>';
+  p.innerHTML='<h2></h2><p></p><p></p><h2 class="sh"></h2><p class="svc"></p>'+'<button type="button" class="xbtn" aria-label="Close"><svg viewBox="0 0 100 100"><path d="M14 14L86 86M86 14L14 86"/></svg></button>';
   p.querySelector("h2").textContent=i.title;
   var ps=p.querySelectorAll("p");ps[0].textContent=i.text;ps[1].textContent=i.location||"";var sv=(i.services||"").split("\n\n");p.querySelector(".sh").textContent=sv[0]||"";ps[2].textContent=sv.slice(1).join("\n\n");
   p.querySelector(".xbtn").onclick=function(){closeOv("info")};
   var cp=$("#contactPanel");
-  cp.innerHTML='<div class="pbar">CONTACT</div><div class="row"><div>INSTAGRAM<br><a target="_blank" rel="noopener"></a></div><div>EMAIL<br><a></a></div></div>'+'<button type="button" class="xbtn" aria-label="Close"><svg viewBox="0 0 100 100"><path d="M14 14L86 86M86 14L14 86"/></svg></button>';
+  cp.innerHTML='<div class="row"><div>INSTAGRAM<br><a target="_blank" rel="noopener"></a></div><div>EMAIL<br><a></a></div></div>'+'<button type="button" class="xbtn" aria-label="Close"><svg viewBox="0 0 100 100"><path d="M14 14L86 86M86 14L14 86"/></svg></button>';
   var a=cp.querySelectorAll("a");
   a[0].textContent=i.instagram;a[0].href=i.instagramUrl;
   a[1].textContent=S.email.toUpperCase();a[1].href="mailto:"+S.email;
   cp.querySelector(".xbtn").onclick=function(){closeOv("contact")};
-  makeDrag(p);makeDrag(cp);
   var lp=$("#lastProject"),L=S.lastProject;
   lp.innerHTML='<span class="lp1"></span><span class="lp2"></span><span class="lp3"></span><span class="lp4"></span>';
   lp.children[0].textContent=L.label;lp.children[1].textContent=L.note;
@@ -699,30 +696,14 @@ function enter(page,base,skipWin){
     if(el.classList.contains("card")&&el.style.visibility==="hidden")return;
     var d=base+n*70;if(!el.classList.contains("gal")||n<6)n++;
     var isCard=el.classList.contains("card");
-    el.animate(isCard?[{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0)"}]:[{opacity:0,filter:"blur(6px)",transform:"translateY(16px)"},{opacity:1,filter:"blur(0)",transform:"none"}],
+    el.animate(isCard?[{opacity:0,filter:"blur(6px)"},{opacity:el.style.opacity===""?1:+el.style.opacity,filter:"blur(0)"}]:[{opacity:0,filter:"blur(6px)",transform:"translateY(16px)"},{opacity:1,filter:"blur(0)",transform:"none"}],
       {duration:550,delay:d,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"});
   });
 }
 var ov={info:false,contact:false};
 function isOv(id){return id==="info"||id==="contact"}
-var zTop=10;
-function makeDrag(panel){
-  var bar=panel.querySelector(".pbar"),pg=panel.parentNode,d=null;
-  bar.addEventListener("pointerdown",function(e){
-    if(e.target.closest&&e.target.closest(".xbtn"))return;
-    d={x:e.clientX,y:e.clientY,l:panel.offsetLeft,t:panel.offsetTop};
-    pg.style.zIndex=++zTop;bar.style.cursor="grabbing";bar.setPointerCapture(e.pointerId);e.preventDefault();e.stopPropagation()});
-  bar.addEventListener("pointermove",function(e){
-    if(!d)return;
-    var nl=d.l+(e.clientX-d.x)/scale,nt=d.t+(e.clientY-d.y)/scale;
-    nl=Math.max(0,Math.min(SW-panel.offsetWidth,nl));nt=Math.max(0,Math.min(SH-60,nt));
-    panel.style.right="auto";panel.style.left=nl+"px";panel.style.top=nt+"px"});
-  function end(){d=null;bar.style.cursor="grab"}
-  bar.addEventListener("pointerup",end);bar.addEventListener("pointercancel",end);
-}
-function resetPos(panel){panel.style.left="";panel.style.top="";panel.style.right=""}
 function syncOvCls(){
-  if(!ov.info)resetPos($("#infoPanel"));if(!ov.contact)resetPos($("#contactPanel"));body.classList.toggle("ov-info",ov.info);body.classList.toggle("ov-contact",ov.contact);
+body.classList.toggle("ov-info",ov.info);body.classList.toggle("ov-contact",ov.contact);
   if(MOB&&ov.info)stage.style.setProperty("--ih",$("#infoPanel").offsetHeight+"px")}
 function show(id,quiet){
   var changed=current!==id,prevOv=isOv(current);

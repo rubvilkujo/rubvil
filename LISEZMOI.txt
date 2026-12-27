@@ -94,6 +94,7 @@ FOND DE LA PAGE WORK
 - v33 : textes à 17 px (copyright 15 px), page Info en majuscules avec présentation, Services et titres en gras.
 - v34 : voile gris sur les fonds très clairs (Break That / Di-meh sur Work et Info) ; pour un autre fond clair, ajouter veil: true au projet dans site.js.
 - v35 : textes à 15 px ; barre INFO / CONTACT (titre + croix) sur les panneaux, déplaçables à la souris/au doigt ; phrase « I spent years… » retirée.
+- v36 : Info et Contact remis comme en v34 (sans barre ni déplacement) ; titre Info "RUBEN VILMEN" ; correction de la vignette cachée qui clignotait en revenant sur Work.
 - Page Work (v27) : carrousel plat, croix sur la vignette sélectionnée pour revenir à l'accueil.
 - Clic sur une zone vide du fond (Work, accueil, page Rombaut, Insomnia) = pause / lecture de la vidéo de fond.
 - Insomnia : les vidéos (fenêtre et galerie) démarrent au clic (champ clickPlay dans site.js).
