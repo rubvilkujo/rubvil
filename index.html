@@ -81,6 +81,8 @@ body[data-bg="image"] #bgVideo{opacity:0}
 
 .page{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
 .page.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+/* Info / Contact : la page reste à 100 % (une opacité < 1 sur la page désactive le flou de verre du panneau le temps du fondu) ; seul le panneau s'anime */
+#p-info,#p-contact,#p-info.on,#p-contact.on{transition:none!important}
 .page.scroller{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 .page.scroller::-webkit-scrollbar{display:none}
 .page .inner{position:relative;width:1920px}
@@ -744,10 +746,14 @@ function enter(page,base,skipWin){
   var n=0;
   els.forEach(function(el){
     if(skipWin&&el.classList.contains("win"))return;
+    if(el.id==="infoPanel"||el.id==="contactPanel"){   // panneau en verre dépoli : même apparition que l'en-tête (flou -> net, glissement vers le haut), sans délai ; la page autour reste à 100 % pour que le flou de verre soit là dès la première image
+      var lw0=document.documentElement.classList.contains("low");
+      el.animate(lw0?[{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}]:[{opacity:0,filter:"blur(6px)",transform:"translateY(16px)"},{opacity:1,filter:"blur(0)",transform:"none"}],{duration:550,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"});
+      return}
     if(el.classList.contains("card")&&el.style.visibility==="hidden")return;
     var d=base+n*70;if(!el.classList.contains("gal")||n<6)n++;
     var isCard=el.classList.contains("card");
-    var oc=el.style.opacity===""?1:+el.style.opacity,lw=document.documentElement.classList.contains("low")||el.id==="infoPanel"||el.id==="contactPanel";
+    var oc=el.style.opacity===""?1:+el.style.opacity,lw=document.documentElement.classList.contains("low");
     el.animate(lw?(isCard?[{opacity:0},{opacity:oc}]:[{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}]):isCard?[{opacity:0,filter:"blur(6px)"},{opacity:oc,filter:"blur(0)"}]:[{opacity:0,filter:"blur(6px)",transform:"translateY(16px)"},{opacity:1,filter:"blur(0)",transform:"none"}],
       {duration:550,delay:d,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"});
   });
