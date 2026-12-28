@@ -28,10 +28,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 
+/* ---------- Animation d'ouverture (réglage "intro" dans site.js : "scan" | "counter" | "") ---------- */
+#intro{position:fixed;inset:0;z-index:9999;display:none;overflow:hidden;background:#05080f;font-family:"Space Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;cursor:pointer}
+html.intro-on #intro{display:block}
+#intro.out{opacity:0;transition:opacity .5s ease;pointer-events:none}
+#intro .neg,#intro .pos{position:absolute;inset:0;background-position:50% 45%;background-size:cover;background-repeat:no-repeat}
+#intro .neg{background-color:#050a1e;filter:invert(1) hue-rotate(180deg) saturate(1.7) brightness(.55) contrast(1.15)}
+#intro .pos{clip-path:inset(0 0 100% 0)}
+#intro .line{position:absolute;left:0;right:0;top:-3px;height:2px;background:linear-gradient(90deg,transparent,#6fa4ff 18%,#fff 50%,#ff9a6b 82%,transparent);box-shadow:0 0 26px 7px rgba(120,170,255,.5)}
+#intro .tx{position:absolute;left:32px;bottom:34px;font-size:15px;line-height:24px;white-space:pre;color:#d6e4ff;text-shadow:0 1px 8px rgba(0,0,0,.5);text-transform:uppercase}
+#intro .dots{position:absolute;inset:0;background-image:radial-gradient(circle,#fff 1px,transparent 1.4px);background-size:28px 28px;background-position:14px 14px}
+#intro .grain{position:absolute;inset:0;background-size:256px 256px}
+#intro .sheet{position:absolute;inset:0;background:#07090d}
+#intro .big{letter-spacing:.03em;position:absolute;left:50%;top:50%;font-size:clamp(54px,11vw,210px);line-height:1;color:#fff;white-space:nowrap;transform-origin:0 0;text-transform:uppercase}
+#intro .num{position:absolute;left:32px;bottom:34px;font-size:15px;line-height:22px;color:#fff}
+@media (prefers-reduced-motion:reduce){#intro.out{transition-duration:.01s}}
 /* ---------- Fonds plein écran ---------- */
 #bg{position:fixed;inset:0;z-index:0;background:var(--bg);overflow:hidden}
 #bg>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
 #bgImage{opacity:0;object-position:50% 45%}
+/* mobile portrait : image d'accueil légèrement déformée (étirée en hauteur) pour s'adapter à l'écran */
+html[data-bgdef="1"] #bgImage.def{left:50%;right:auto;width:var(--bgw);transform:translateX(-50%);object-fit:fill}
 #bgVideo{opacity:0}
 #bgVeil{opacity:0;background:linear-gradient(180deg,rgba(10,14,16,.55) 0%,rgba(10,14,16,.10) 28%,rgba(10,14,16,.10) 70%,rgba(10,14,16,.45) 100%)}
 #wkBg{opacity:0}
@@ -117,7 +134,8 @@ body:not([data-bg="video"]):not([data-bg="work"]):not([data-ctl="1"]) #son,body:
 
 /* ---------- Footer ---------- */
 .footer{position:absolute;left:93px;font-size:15px;line-height:22px;white-space:nowrap}
-.page:not(.scroller) .footer{top:1012px}
+.page:not(.scroller) .footer,#gFooter{top:1012px}
+#gFooter{transition:opacity .3s ease}#gFooter.off{opacity:0;pointer-events:none}
 
 /* ---------- Accueil ---------- */
 #lastProject{position:absolute;left:770px;top:830px;width:451px;height:168px;border-radius:24px;padding:22px 20px;
@@ -235,7 +253,7 @@ body:not([data-bg="video"]):not([data-bg="work"]):not([data-ctl="1"]) #son,body:
 body.m{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body.m .page .inner{width:1080px}
 body.m .footer{left:40px;font-size:24px;line-height:34px}
-body.m .page:not(.scroller) .footer{top:calc(var(--sh) - 80px)}
+body.m .page:not(.scroller) .footer,body.m #gFooter{top:calc(var(--sh) - 80px)}
 body.m #header{left:40px;top:40px;width:1000px;height:120px}
 body.m #logo{top:30px;font-size:34px;line-height:50px}
 body.m .tab{width:210px;height:100px;border-radius:30px;font-size:30px;line-height:40px;top:10px}
@@ -276,9 +294,30 @@ body.m #infoPanel .row,body.m #contactPanel .row{font-size:34px;line-height:56px
 body.m .xbtn{right:26px;top:24px;width:64px;height:64px}
 body.m .xbtn svg{width:30px;height:30px}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+/* machine faible ou connexion lente : transitions de page sans flou (le flou animé est le plus coûteux) */
+html.low .page,html.low .page.on{filter:none!important}
 </style>
+<script src="site.js"></script>
+<script>/* chargement rapide du fond d'accueil : préchargement prioritaire + miniature floue le temps qu'il arrive */
+(function(){var S=window.SITE||{},h=location.hash,R=document.documentElement,cn=navigator.connection||{},
+  slowNet=!!(cn.saveData||/(^|-)2g$/.test(cn.effectiveType||"")),
+  weak=!!((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4));
+/* mobile portrait : le fond d'accueil est légèrement étiré pour montrer plus de l'image (site.js : bgStretch = 0 recadrage seul, 0.25 léger, 1 déformation totale) */
+function mobHome(){var W=innerWidth,H=innerHeight;return W<760||(W<H&&W<1000)}
+S.__home=(mobHome()&&S.homeBgMobile)?S.homeBgMobile:S.homeBg;S.__thumb=(mobHome()&&S.homeBgThumbMobile)?S.homeBgThumbMobile:S.homeBgThumb;
+function bgw(){var W=innerWidth,H=innerHeight;if(!(W<760||(W<H&&W<1000))||W/H>=16/9)return 0;var c=H/1080,f=W/1920;return Math.round(1920*c*Math.pow(f/c,S.bgStretch||0))}
+function setBgw(){var w=bgw();R.style.setProperty("--bgw",w+"px");R.dataset.bgdef=w?"1":""}
+setBgw();addEventListener("resize",setBgw);window.__bgw=bgw;
+window.SAVE=slowNet;if(slowNet||weak)R.classList.add("low");
+// repli automatique : si les premières images s'affichent lentement (> 24 ms en moyenne), on passe en mode léger
+(function(){var n=0,t0=0,go=function(t){if(!t0)t0=t;if(++n<40)requestAnimationFrame(go);else if((t-t0)/39>24)R.classList.add("low")};requestAnimationFrame(go)})();
+if(h&&!/^#\/home/.test(h))return;
+if(S.homeBg){var l=document.createElement("link");l.rel="preload";l.as="image";l.href=S.__home;l.setAttribute("fetchpriority","high");document.head.appendChild(l)}
+if(S.intro&&!slowNet&&!(matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){var seen=0;try{seen=!S.introTest&&sessionStorage.getItem("rv_intro")}catch(_){}if(!seen)document.documentElement.classList.add("intro-on")}
+if(S.homeBgThumb){var st=document.createElement("style");st.id="thumbStyle";st.textContent="#bg{background:var(--bg) url("+S.__thumb+") center/"+(bgw()?bgw()+"px 100%":"cover")+" no-repeat !important}";document.head.appendChild(st)}})();</script>
 </head>
 <body data-bg="video">
+<div id="intro" aria-hidden="true"></div>
 
 <div id="bg" aria-hidden="true">
   <img id="bgImage" alt="">
@@ -296,7 +335,6 @@ body.m .xbtn svg{width:30px;height:30px}
   <!-- Accueil -->
   <section class="page" id="p-home" aria-label="Accueil">
     <button id="lastProject" type="button"></button>
-    <div class="footer"></div>
   </section>
 
   <!-- Work -->
@@ -307,16 +345,17 @@ body.m .xbtn svg{width:30px;height:30px}
   <!-- Contact -->
   <section class="page" id="p-contact" aria-label="Contact">
     <div id="contactPanel"></div>
-    <div class="footer"></div>
   </section>
 
   <!-- Info -->
   <section class="page" id="p-info" aria-label="Info">
     <div id="infoPanel"></div>
-    <div class="footer"></div>
   </section>
 
   <!-- Pages projet : générées par le script -->
+
+  <!-- Pied de page commun à Accueil / Info / Contact : il ne bouge pas quand on passe de l'une à l'autre -->
+  <div class="footer" id="gFooter"></div>
 
   <div id="header">
     <a id="logo" href="#/home">RUBVIL</a>
@@ -378,7 +417,6 @@ body.m .xbtn svg{width:30px;height:30px}
   </form>
 </div>
 
-<script src="site.js"></script>
 <script src="media-manifest.js"></script>
 <script>
 (function(){
@@ -404,9 +442,13 @@ function fit(){
 }
 addEventListener("resize",fit);fit();
 
+/* ---------- Médias secondaires : chargés après le fond de la page d'accueil ---------- */
+var DQ=[],flushed=false;
+function dsrc(el,url){if(flushed)el.src=url;else DQ.push([el,url])}
+function flushMedia(){if(flushed)return;flushed=true;DQ.forEach(function(q){q[0].src=q[1]});DQ=[];var t=document.getElementById("thumbStyle");if(t)t.remove()}
 /* ---------- Médias ---------- */
 var video=$("#bgVideo");
-video.src=M.fond; video.poster=M.poster||""; video.muted=true;
+if(S.homeBg)dsrc(video,M.fond);else video.src=M.fond; video.poster=M.poster||""; video.muted=true;
 
 function pm(id){return M.projets[id]||{carte:"",fenetre:"",galerie:[]}}
 function galUrl(p,f){return "media/projets/"+p.dir+"/galerie/"+f}
@@ -448,9 +490,9 @@ S.projects.forEach(function(p){
   var cxb=document.createElement("button");cxb.type="button";cxb.className="cx";cxb.setAttribute("aria-label","Close");cxb.innerHTML='<svg viewBox="0 0 100 100"><path d="M14 14L86 86M86 14L14 86"/></svg>';
   c.querySelector(".bar").textContent=p.cardTitle;c.querySelector(".bar").appendChild(cxb);
   var cv=null,cvs=null;   // vignettes : images fixes
-  if(cvs){cv=document.createElement("video");cv.src=cvs;cv.muted=true;cv.loop=true;cv.playsInline=true;cv.preload="auto";
+  if(cvs){cv=document.createElement("video");dsrc(cv,cvs);cv.muted=true;cv.loop=true;cv.playsInline=true;cv.preload="auto";
     cv.setAttribute("playsinline","");cv.draggable=false;c.appendChild(cv)}
-  c.querySelector("img").src=m.carte;
+  dsrc(c.querySelector("img"),m.carte);
   c._cv=cv;
   pWork.insertBefore(c,pWork.querySelector(".footer"));
   cards[p.id]=c;
@@ -502,8 +544,8 @@ cfRender();
 var wkBg=$("#wkBg"),wkLayers=[],wkMuted=true,wkStub={muted:true,_paused:false,pause:function(){},play:function(){return Promise.resolve()}};
 cfCards.forEach(function(o){
   var m=pm(o.p.id),src=null,el;   // fonds de Work : images fixes (floutées)
-  if(src){el=document.createElement("video");el.src=src;el.poster=m.carte;el.muted=true;el.loop=true;el.playsInline=true;el.preload="auto";el.setAttribute("playsinline","")}
-  else{el=new Image();el.alt="";el.src=m.carte}
+  if(src){el=document.createElement("video");dsrc(el,src);el.poster=m.carte;el.muted=true;el.loop=true;el.playsInline=true;el.preload="auto";el.setAttribute("playsinline","")}
+  else{el=new Image();el.alt="";dsrc(el,m.carte)}
   wkBg.appendChild(el);wkLayers.push({el:el,vid:src?el:null,card:o.el._cv,cardEl:o.el});
 });
 function wkCur(){return wkLayers[cfIdx()]}
@@ -594,11 +636,11 @@ S.projects.forEach(function(p){
   wx.innerHTML='<svg viewBox="0 0 100 100"><path d="M14 14L86 86M86 14L14 86"/></svg>';
   wx.addEventListener("click",function(e){e.stopPropagation();go("work")});bar.appendChild(wx);bd.style.top=w.bar+"px";
   if(m.video){   // fenêtre vidéo : la vidéo remplace l'image (l'image sert d'affiche avant le chargement)
-    var wv=document.createElement("video");wv.src=m.video;wv.poster=m.fenetre;wv.muted=true;wv.loop=true;wv.playsInline=true;wv.preload="auto";
+    var wv=document.createElement("video");dsrc(wv,m.video);wv.poster=m.fenetre;wv.muted=true;wv.loop=true;wv.playsInline=true;wv.preload="auto";
     wv.setAttribute("playsinline","");wv.style.cssText="width:100%;height:100%;object-fit:cover;display:block";
     bd.appendChild(wv);p._vid=wv;
     if(p.clickPlay){wv._paused=true;wv.style.cursor="pointer";wv.addEventListener("click",function(){if(winVid!==wv)return;setPaused(!isPaused(wv))})}
-  }else{var im=new Image();im.alt="";im.src=m.fenetre;bd.appendChild(im)}
+  }else{var im=new Image();im.alt="";dsrc(im,m.fenetre);bd.appendChild(im)}
   if(p.youtube){
     var pl=document.createElement("button");pl.type="button";pl.className="ytplay";pl.setAttribute("aria-label","Lire la vidéo");
     pl.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg>';
@@ -632,9 +674,9 @@ S.projects.forEach(function(p){
     var g=document.createElement("div");g.className="gal";
     g.style.cssText="left:"+x+"px;top:"+y+"px;width:"+ww+"px;height:"+hh+"px;border-radius:"+(MOB?20:r)+"px";
     var gi;
-    if(/\.(mp4|webm|mov|m4v)$/i.test(f)){gi=document.createElement("video");gi.muted=true;gi.loop=true;gi.playsInline=true;gi.setAttribute("playsinline","");gi.autoplay=false;gi.preload="auto";gi.src=galUrl(p,f)+"#t=0.1";p._gv=(p._gv||[]);p._gv.push(gi);
+    if(/\.(mp4|webm|mov|m4v)$/i.test(f)){gi=document.createElement("video");gi.muted=true;gi.loop=true;gi.playsInline=true;gi.setAttribute("playsinline","");gi.autoplay=false;gi.preload="auto";dsrc(gi,galUrl(p,f)+"#t=0.1");p._gv=(p._gv||[]);p._gv.push(gi);
       if(p.clickPlay){gi.style.cursor="pointer";(function(v){v.addEventListener("click",function(){if(v.paused)v.play().catch(function(){});else v.pause()})})(gi)}}
-    else{gi=new Image();gi.alt="";gi.loading="lazy";gi.src=galUrl(p,f)}
+    else{gi=new Image();gi.alt="";gi.loading="lazy";dsrc(gi,galUrl(p,f))}
     g.appendChild(gi);inner.appendChild(g);
     bottom=Math.max(bottom,y+hh);
   });
@@ -662,7 +704,7 @@ function updateNav(id){
 $("#prev").onclick=function(){var i=order.indexOf(current);if(i>0)go(order[i-1])};
 $("#next").onclick=function(){var i=order.indexOf(current);if(i>=0)go(order[(i+1)%order.length])};
 var userPaused=false, curBg="";
-function bgFor(id){if(id==="home"&&S.homeBg)return S.homeBg;var m=pm(id);return (isProj(id)&&m.fond)?m.fond:""}
+function bgFor(id){if(id==="home"&&S.homeBg)return (isMob()&&S.homeBgMobile)?S.homeBgMobile:S.homeBg;var m=pm(id);return (isProj(id)&&m.fond)?m.fond:""}
 function isPlain(id){var p=S.projects.filter(function(x){return x.id===id})[0];return !!(p&&p.bg==="plain"&&!bgFor(id))}
 function winVidOf(id){var p=S.projects.filter(function(x){return x.id===id})[0];return p&&p._vid||null}
 var winVid=null;
@@ -683,7 +725,7 @@ function applyBg(id){
   if(id==="work"){body.dataset.bg="work";video.pause();activateWinVid(id);wkActivate();return}
   wkLayers.forEach(function(L){if(L.vid)L.vid.pause()});
   if(isPlain(id)){body.dataset.bg="plain";video.pause()}
-  else if(img){bgi.src=img;body.dataset.bg="image";video.pause()}
+  else if(img){bgi.src=img;bgi.classList.toggle("def",img===S.homeBg||img===S.homeBgMobile);body.dataset.bg="image";video.pause()}
   else if(winVidOf(id)){body.dataset.bg="video";try{video.currentTime=4}catch(_){};video.pause()}   // fond figé : c'est la vidéo de la fenêtre qui joue
   else{body.dataset.bg="video";if(!userPaused&&video.play)video.play().catch(function(){})}
   activateWinVid(id);
@@ -705,7 +747,8 @@ function enter(page,base,skipWin){
     if(el.classList.contains("card")&&el.style.visibility==="hidden")return;
     var d=base+n*70;if(!el.classList.contains("gal")||n<6)n++;
     var isCard=el.classList.contains("card");
-    el.animate(isCard?[{opacity:0,filter:"blur(6px)"},{opacity:el.style.opacity===""?1:+el.style.opacity,filter:"blur(0)"}]:[{opacity:0,filter:"blur(6px)",transform:"translateY(16px)"},{opacity:1,filter:"blur(0)",transform:"none"}],
+    var oc=el.style.opacity===""?1:+el.style.opacity,lw=document.documentElement.classList.contains("low");
+    el.animate(lw?(isCard?[{opacity:0},{opacity:oc}]:[{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}]):isCard?[{opacity:0,filter:"blur(6px)"},{opacity:oc,filter:"blur(0)"}]:[{opacity:0,filter:"blur(6px)",transform:"translateY(16px)"},{opacity:1,filter:"blur(0)",transform:"none"}],
       {duration:550,delay:d,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"});
   });
 }
@@ -715,10 +758,12 @@ function syncOvCls(){
 body.classList.toggle("ov-info",ov.info);body.classList.toggle("ov-contact",ov.contact);
   if(MOB&&ov.info)stage.style.setProperty("--ih",$("#infoPanel").offsetHeight+"px")}
 function show(id,quiet){
+  if(id!=="home")flushMedia();
   var changed=current!==id,prevOv=isOv(current);
   if(isOv(id)){if(!prevOv)ov={info:false,contact:false};ov[id]=true}else ov={info:false,contact:false};
   Object.keys(pages).forEach(function(k){pages[k].classList.toggle("on",isOv(id)&&isOv(k)?ov[k]:k===id)});
   current=id;applyBg(id);updateNav(id);showHeader();
+  $("#gFooter").classList.toggle("off",!(id==="home"||isOv(id)));
   $("#tabWork").classList.toggle("active",id==="work"||isProj(id));
   $("#tabInfo").classList.toggle("active",ov.info);
   $("#tabContact").classList.toggle("active",ov.contact);
@@ -885,6 +930,7 @@ S.projects.forEach(function(p){
 var start=(location.hash||"").replace(/^#\//,"");
 /* ---------- Effet thermique (fond de la page d'accueil, conservé sous Info / Contact) ---------- */
 (function(){
+  if(S.thermal===false)return;   // trainée désactivée dans site.js (thermal: false) ; mettre true pour la remettre
   var cv=$("#thermal"),ctx=cv.getContext("2d"),W,H,GW,GH,heat,hc,hx,hd,tc,tcx,ox=0,oy=0,mx=-1,my=-1,px=-1,py=-1;
   var R=8,STR=.85,DEC=.88,DESAT=.55;
   function lerp(st,t){t=t<0?0:t>1?1:t;for(var i=1;i<st.length;i++){if(t<=st[i][0]){var a=st[i-1],b=st[i],k=(t-a[0])/(b[0]-a[0]);return[a[1][0]+(b[1][0]-a[1][0])*k,a[1][1]+(b[1][1]-a[1][1])*k,a[1][2]+(b[1][2]-a[1][2])*k]}}return st[st.length-1][1]}
@@ -893,14 +939,14 @@ var start=(location.hash||"").replace(/^#\//,"");
   function mkNoise(fn){var c=document.createElement("canvas");c.width=c.height=512;var x=c.getContext("2d"),d=x.createImageData(512,512);for(var i=0;i<512*512;i++){var v=fn();d.data[i*4]=v[0];d.data[i*4+1]=v[1];d.data[i*4+2]=v[2];d.data[i*4+3]=v[3]}x.putImageData(d,0,0);return c}
   var nCut=mkNoise(function(){var r=Math.random();return[0,0,0,Math.pow(r,1.6)*255]});
   var nCol=mkNoise(function(){var r=Math.random(),w=r>.5;return[w?255:0,w?255:0,w?255:0,Math.abs(r-.5)*2*150]});
-  var Q=1,ab=null,drawn=false,ema=0,slow=0;       // Q : qualité (1 = plein, .5 = demi-résolution si la machine peine)
+  var Q=document.documentElement.classList.contains("low")?.5:1,ab=null,drawn=false,ema=0,slow=0;       // Q : qualité (1 = plein, .5 = demi-résolution si la machine peine)
   function size(){
     var s=Math.min(1,1920/innerWidth)*Q;W=cv.width=Math.round(innerWidth*s);H=cv.height=Math.round(innerHeight*s);
     GW=Math.round(W/4);GH=Math.round(H/4);heat=new Float32Array(GW*GH);
     hc=document.createElement("canvas");hc.width=GW;hc.height=GH;hx=hc.getContext("2d");hd=hx.createImageData(GW,GH);
     tc=document.createElement("canvas");tc.width=W;tc.height=H;tcx=tc.getContext("2d");mx=-1;px=-1;ab=null;drawn=false}
   var last=0,wasOn=false,offAt=0;
-  var still=matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;   // pas d'effet si l'utilisateur réduit les animations
+  var still=(matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)||!!window.SAVE;   // pas d'effet si l'utilisateur réduit les animations
   size();addEventListener("resize",size);
   function onMove(e){mx=e.clientX/innerWidth*GW;my=e.clientY/innerHeight*GH}
   addEventListener("pointermove",onMove);
@@ -957,6 +1003,88 @@ var start=(location.hash||"").replace(/^#\//,"");
   requestAnimationFrame(frame);
 })();
 show(pages[start]?start:"home",true);
+/* ---------- Animation d'ouverture ---------- */
+(function(){
+  var root=document.documentElement,ov=document.getElementById("intro"),running=false,skipped=false,cancel=null;
+  function end(){
+    if(!ov)return;ov.classList.add("out");
+    setTimeout(function(){ov.className="";ov.innerHTML="";root.classList.remove("intro-on");var lg=$("#logo");if(lg)lg.style.visibility="";running=false;skipped=false;cancel=null},540)}
+  function skip(){if(!running||skipped)return;skipped=true;if(cancel)cancel();end()}
+  ov.addEventListener("pointerdown",skip);addEventListener("keydown",function(e){if(running&&(e.key==="Escape"||e.key==="Enter"||e.key===" "))skip()});
+  function type(el,txt,speed,then){var i=0;(function step(){if(skipped)return;el.textContent=txt.slice(0,++i)+(i<txt.length?"▌":"");if(i<txt.length)setTimeout(step,speed);else if(then)then()})()}
+  /* 2 : scan radiographique, puis les textes de la page d'accueil s'écrivent lettre par lettre */
+  function scan(){
+    ov.getAnimations().forEach(function(x){x.cancel()});ov.className="";ov.innerHTML='<div class="dots"></div><div class="grain"></div>';
+    (function(){var c=document.createElement("canvas");c.width=c.height=256;var x=c.getContext("2d"),d=x.createImageData(256,256);
+      for(var i=0;i<65536;i++){var r=Math.random(),w=r>.5,a=Math.abs(r-.5)*2*15;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=w?255:0;d.data[i*4+3]=a}
+      x.putImageData(d,0,0);ov.querySelector(".grain").style.backgroundImage="url("+c.toDataURL()+")"})();ov.style.background="#8a8b96";
+    var P=200; // temps où seuls les points sont visibles sur le fond uni, avant l'apparition de l'image
+    // seule la mention du pied de page s'écrit ; l'en-tête (logo + onglets) apparaît avec l'image, comme sans intro
+    var TT=800;var sel=[["#gFooter",0]];
+    var items=sel.map(function(q){var el=$(q[0]);if(!el)return null;var box=el.parentNode.classList&&el.parentNode.classList.contains("tab")?el.parentNode:el;
+      var it={el:el,box:box,txt:el.textContent,w:box.offsetWidth,delay:q[1],sp:0};it.sp=(TT-q[1])/Math.max(1,it.txt.length);
+      if(box!==el)box.style.minWidth=it.w+"px";el.textContent="";return it}).filter(Boolean);
+    var LOWM=root.classList.contains("low"),fade,hdr=[],endT,waitT,started=false;
+    function restore(){items.forEach(function(it){it.el.textContent=it.txt;if(it.box!==it.el)it.box.style.minWidth=""})}
+    var typing=[];
+    function typeAll(){items.forEach(function(it){var i=0;typing.push(setTimeout(function step(){i++;it.el.textContent=it.txt.slice(0,i);if(i<it.txt.length)typing.push(setTimeout(step,it.sp))},it.delay))});
+      var total=Math.max.apply(null,items.map(function(it){return it.delay+it.txt.length*it.sp}));
+      setTimeout(restore,total+200)}
+    cancel=function(){started=true;clearTimeout(waitT);hdr.forEach(function(x){x.cancel()});if(fade)fade.cancel();clearTimeout(endT);typing.forEach(clearTimeout);restore()};
+    // le fond gris reste tant que l'image n'est pas chargée (au plus 4 s), puis tout se joue d'un coup
+    function play(){
+      if(started||skipped)return;started=true;clearTimeout(waitT);
+      fade=ov.animate([{opacity:1},{opacity:0}],{duration:500,delay:P,easing:"ease-out",fill:"both"});
+      // l'en-tête (logo + onglets) apparaît comme les éléments des autres pages : léger glissement vers le haut, décalage de 70 ms (flou seulement sur machine correcte)
+      var k0=LOWM?[{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}]:[{opacity:0,filter:"blur(6px)",transform:"translateY(16px)"},{opacity:1,filter:"blur(0)",transform:"none"}];
+      hdr=["#logo","#tabWork","#tabInfo","#tabContact"].map(function(q,i){var el=$(q);return el&&el.animate(k0,{duration:550,delay:P+i*70,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"})}).filter(Boolean);
+      setTimeout(function(){if(skipped)return;typeAll();endT=setTimeout(function(){if(!skipped)end()},TT)},P);
+    }
+    var bi0=$("#bgImage");
+    if(!S.homeBg||(bi0&&bi0.complete&&bi0.naturalWidth>0))requestAnimationFrame(function(){requestAnimationFrame(play)});
+    else{if(bi0){bi0.addEventListener("load",play,{once:true});bi0.addEventListener("error",play,{once:true})}waitT=setTimeout(play,4000)}
+  }
+  /* 3 : compteur + logo qui rejoint l'en-tête */
+  function counter(){
+    ov.getAnimations().forEach(function(x){x.cancel()});ov.style.background="";ov.className="";ov.innerHTML='<div class="sheet"></div><div class="big">'+(S.logo||"RUBVIL")+'</div><div class="num">000</div>';
+    var sheet=ov.querySelector(".sheet"),big=ov.querySelector(".big"),num=ov.querySelector(".num"),lg=$("#logo"),bi=$("#bgImage");
+    if(lg)lg.style.visibility="hidden";
+    big.style.transform="translate(-50%,-50%)";
+    var t0=performance.now(),D=1700,val=0,fin=false;
+    function loaded(){return !S.homeBg||(bi&&bi.complete&&bi.naturalWidth>0)}
+    (function tick(){
+      if(skipped)return;
+      var p=Math.min(1,(performance.now()-t0)/D),e=1-Math.pow(1-p,3),cap=loaded()?100:92;
+      val=Math.max(val,Math.min(cap,Math.round(e*100)));
+      num.textContent=("00"+val).slice(-3)+"%";
+      if(val>=100&&!fin){fin=true;setTimeout(finish,220);return}
+      requestAnimationFrame(tick)})();
+    function finish(){
+      if(skipped)return;
+      var r=big.getBoundingClientRect(),lr=lg?lg.getBoundingClientRect():{left:30,top:30,width:r.width/8,height:22},sc=lr.width/r.width;
+      big.style.left="0";big.style.top="0";big.style.transform="translate("+r.left+"px,"+r.top+"px)";
+      void big.offsetWidth;
+      var fx=lr.left+lr.width/2-sc*r.width/2,fy=lr.top+lr.height/2-sc*r.height/2;
+      var mv=big.animate([{transform:"translate("+r.left+"px,"+r.top+"px) scale(1)"},{transform:"translate("+fx+"px,"+fy+"px) scale("+sc+")"}],{duration:800,easing:"cubic-bezier(.7,0,.2,1)",fill:"forwards"});
+      var sh=sheet.animate([{opacity:1,backdropFilter:"blur(0px)"},{opacity:0,backdropFilter:"blur(0px)"}],{duration:700,delay:150,easing:"ease",fill:"forwards"});
+      num.animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"});
+      cancel=function(){mv.cancel();sh.cancel()};
+      mv.finished.then(function(){if(skipped)return;if(lg)lg.style.visibility="";ov.innerHTML="";end()}).catch(function(){});
+    }
+  }
+  window.__intro=function(kind){if(running)return;running=true;skipped=false;root.classList.add("intro-on");ov.classList.remove("out");(kind==="counter"?counter:scan)()};
+  var ok=S.intro&&root.classList.contains("intro-on");
+  if(ok){try{if(!S.introTest)sessionStorage.setItem("rv_intro","1")}catch(_){};
+    if(current==="home"||!current){window.__intro(S.intro)}else root.classList.remove("intro-on")}
+})();
+
+(function(){var bi=$("#bgImage");
+  if(bi.complete&&bi.naturalWidth)setTimeout(flushMedia,300);else bi.addEventListener("load",function(){setTimeout(flushMedia,300)});
+  bi.addEventListener("error",flushMedia);
+  setTimeout(flushMedia,6000);                                  // filet de sécurité
+  addEventListener("pointerdown",flushMedia,{once:true});addEventListener("keydown",flushMedia,{once:true});
+  if(body.dataset.bg!=="image")flushMedia();                    // fond vidéo / uni : rien à attendre
+})();
 window.__rubvil={go:go,zoomTo:zoomTo,video:video};
 })();
 </script>
