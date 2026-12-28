@@ -52,7 +52,7 @@ window.SITE = {
       slots: [ [219,1054,679,844], [994,1054,679,844] ],
       slotRadius: 12 },
 
-    { id: "break-that", dir: "break-that", bg: "plain", veil: true,  // fond uni #1A2023 (supprime "bg" pour remettre la vidéo)
+    { id: "break-that", dir: "break-that", bg: "plain", workBg: true, veil: true,  // fond uni #1A2023 (supprime "bg" pour remettre la vidéo)
       caption: "2025 / BREAK THAT / COMPOSITING / CGI",
       cardTitle: "BREAK_THAT_DI_MEH.MOV", pageName: "PROJET – BREAK THAT DIMEH",
       work: { x: 976, y: 713, w: 679, h: 382 },
@@ -63,7 +63,7 @@ window.SITE = {
       slots: [ [47,838,880,543], [993,838,880,543] ],
       slotRadius: 12 },
 
-    { id: "s3xy", dir: "s3xy", bg: "plain",  // fond uni #1A2023 (supprime "bg" pour remettre la vidéo)
+    { id: "s3xy", dir: "s3xy", bg: "plain", workBg: true,  // fond uni #1A2023 (supprime "bg" pour remettre la vidéo)
       caption: "2025 / S3XY II / COMPOSITING / CGI",
       cardTitle: "S3XY_II_AKKAI.MOV", pageName: "PROJET – S3XY",
       work: { x: 976, y: 126, w: 679, h: 382 },

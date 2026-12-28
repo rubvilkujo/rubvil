@@ -49,6 +49,9 @@ body[data-bg="video"] #bgVeil{opacity:1}
 body[data-bg="image"] #bgImage{opacity:1}
 body[data-bg="image"] #bgVeil{opacity:.5}
 body[data-bg="plain"] #bgVideo,body[data-bg="plain"] #bgImage,body[data-bg="plain"] #bgVeil{opacity:0}
+body[data-wkp="1"] #wkBg{opacity:1}
+body[data-wkp="1"] #bgVeil{opacity:.5}
+body[data-wkp="1"][data-veil="1"] #wkVeil{opacity:1}
 body[data-bg="image"] #bgVideo{opacity:0}
 #bgGrid{opacity:.2;pointer-events:none;
   background-image:radial-gradient(circle,#fff 1px,transparent 1.4px);background-size:28px 28px;background-position:14px 14px}
@@ -669,6 +672,9 @@ function applyBg(id){
     return;
   }
   bgId=id;body.dataset.nov="";
+  var wp=S.projects.filter(function(x){return x.id===id})[0];   // projet avec le fond flou de la page Work (workBg)
+  body.dataset.wkp=wp&&wp.workBg?"1":"";
+  if(wp&&wp.workBg){body.dataset.veil=wp.veil?"1":"0";wkLayers.forEach(function(L,i){L.el.classList.toggle("on",cfCards[i].p.id===id)})}
   var img=bgFor(id),bgi=$("#bgImage");
   wkCards(id==="work");
   if(id==="work"){body.dataset.bg="work";video.pause();activateWinVid(id);wkActivate();return}
