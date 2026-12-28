@@ -5,6 +5,7 @@
    Ce fichier ne contient que des textes / réglages.
    ============================================================ */
 window.SITE = {
+  homeBg: "media/fond/bureau_xray_v323.jpg",   // fond de la page d'accueil (image). Supprime cette ligne pour remettre la vidéo fond.mp4
   email: "rubvil@icloud.com",
   logo: "RUBVIL",
   copyright: "2027 RUBEN VILMEN — ALL RIGHTS RESERVED",

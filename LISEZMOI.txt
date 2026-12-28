@@ -96,6 +96,7 @@ FOND DE LA PAGE WORK
 - v35 : textes à 15 px ; barre INFO / CONTACT (titre + croix) sur les panneaux, déplaçables à la souris/au doigt ; phrase « I spent years… » retirée.
 - v36 : Info et Contact remis comme en v34 (sans barre ni déplacement) ; titre Info "RUBEN VILMEN" ; correction de la vignette cachée qui clignotait en revenant sur Work.
 - v37 : les pages Break That et S3XY reprennent le fond flou de leur vignette sur Work (option workBg dans site.js, voile gris inclus pour Break That).
+- v38 : nouvel effet "thermique" sur tous les fonds (traînée granuleuse qui suit la souris ou le doigt, dessinée sous les pages) ; fond de la page d'accueil = image bureau_xray_v323 (réglage "homeBg" dans site.js, supprime la ligne pour remettre la vidéo) ; effet optimisé (ne dessine que la zone chaude, demi-résolution automatique si la machine est lente, désactivé si "réduire les animations").
 - Page Work (v27) : carrousel plat, croix sur la vignette sélectionnée pour revenir à l'accueil.
 - Clic sur une zone vide du fond (Work, accueil, page Rombaut, Insomnia) = pause / lecture de la vidéo de fond.
 - Insomnia : les vidéos (fenêtre et galerie) démarrent au clic (champ clickPlay dans site.js).
