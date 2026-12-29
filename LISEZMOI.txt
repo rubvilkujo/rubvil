@@ -101,6 +101,7 @@ FOND DE LA PAGE WORK
 - v40 : correction de l'ouverture des pages Info / Contact : plus de flou animé sur toute la page (il cassait le verre dépoli des panneaux et créait des blocs / textes doublés) ; les pages font un simple fondu.
 - v41 : les panneaux Info / Contact apparaissent avec l'animation de l'en-tête (flou -> net, glissement vers le haut, 0,55 s) sans délai ; la page reste à 100 % pour que le flou de verre soit présent dès la première image (plus de flou qui arrive en second).
 - v42 : nouveau fond d'accueil "bureau_xray_v324.jpg" (réglage "homeBg" dans site.js) sur ordinateur et sur mobile (le réglage "homeBgMobile" n'est plus utilisé ; le remettre dans site.js pour avoir une image différente sur mobile).
+- v47 : page projet Rombaut : fond flou de sa carte (comme Break That et S3XY) au lieu de la vidéo de fond générale (bg: "plain", workBg: true dans site.js).
 - v46 : fond mobile de l'accueil remis sur media/fond/bureau_iphone_v38.jpg (retour à la v38 ; la v39 est retirée).
 - v45 : fonds de la page d'accueil : PC = media/fond/bureau_xray_v323_saturation.jpg (16:9), mobile = media/fond/bureau_iphone_v39.jpg (portrait, sans déformation). Réglages homeBg / homeBgMobile dans site.js.
 - v44 : textes des pages projet (Break That, Work) : ajout de color-scheme: dark (empêche le navigateur d'assombrir le texte en mode sombre) et texte forcé en blanc avec une très légère ombre.

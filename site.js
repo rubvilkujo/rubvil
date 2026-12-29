@@ -48,7 +48,7 @@ window.SITE = {
       slots: [ [247,1052,679,844], [993,1051,679,844], [247,1972,679,844], [993,1971,679,844], [620,2891,679,844] ],
       slotRadius: 12 },
 
-    { id: "rombaut", dir: "rombaut",
+    { id: "rombaut", dir: "rombaut", bg: "plain", workBg: true,  // fond flou de sa carte (supprime "bg" et "workBg" pour remettre la vidéo)
       caption: "2026 / ROMBAUT / CGI / COMPOSITING",
       cardTitle: "KOMI_IV_ROMBAUT.MOV", pageName: "PROJET – ROMBAUT KO’MI IV",
       work: { x: 345, y: 162, w: 353, h: 478 },
