@@ -311,7 +311,7 @@ html.low .page,html.low .page.on{filter:none!important}
 /* mobile portrait : le fond d'accueil est légèrement étiré pour montrer plus de l'image (site.js : bgStretch = 0 recadrage seul, 0.25 léger, 1 déformation totale) */
 function mobHome(){var W=innerWidth,H=innerHeight;return W<760||(W<H&&W<1000)}
 S.__home=(mobHome()&&S.homeBgMobile)?S.homeBgMobile:S.homeBg;S.__thumb=(mobHome()&&S.homeBgThumbMobile)?S.homeBgThumbMobile:S.homeBgThumb;
-function bgw(){var W=innerWidth,H=innerHeight;if(!(W<760||(W<H&&W<1000))||W/H>=16/9)return 0;var c=H/1080,f=W/1920;return Math.round(1920*c*Math.pow(f/c,S.bgStretch||0))}
+function bgw(){var W=innerWidth,H=innerHeight;if(!(W<760||(W<H&&W<1000))||W/H>=16/9||S.homeBgMobile)return 0;var c=H/1080,f=W/1920;return Math.round(1920*c*Math.pow(f/c,S.bgStretch||0))}
 function setBgw(){var w=bgw();R.style.setProperty("--bgw",w+"px");R.dataset.bgdef=w?"1":""}
 setBgw();addEventListener("resize",setBgw);window.__bgw=bgw;
 window.SAVE=slowNet;if(slowNet||weak)R.classList.add("low");
