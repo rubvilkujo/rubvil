@@ -260,18 +260,18 @@ body.m{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body.m .page .inner{width:1080px}
 body.m .footer{left:40px;font-size:24px;line-height:34px}
 body.m .page:not(.scroller) .footer,body.m #gFooter{top:calc(var(--sh) - 80px)}
-body.m #header{left:40px;top:40px;width:1000px;height:120px}
+body.m #header{left:40px;top:100px;width:1000px;height:120px}
 body.m #logo{top:30px;font-size:34px;line-height:50px}
 body.m .tab{width:210px;height:100px;border-radius:30px;font-size:30px;line-height:40px;top:10px}
 body.m #tabWork{left:190px}body.m #tabInfo{left:420px}body.m #tabContact{left:650px}
-body.m #menuBtn{left:40px;top:40px;width:112px;height:112px;border-radius:30px}
+body.m #menuBtn{left:40px;top:100px;width:112px;height:112px;border-radius:30px}
 body.m #menuBtn svg{width:50px;height:50px}
-body.m #son,body.m #pause{width:130px;height:88px;border-radius:22px;top:52px}
+body.m #son,body.m #pause{width:130px;height:88px;border-radius:22px;top:calc(var(--sh) - 188px)}
 body.m #son{left:910px}body.m #pause{left:760px}
 body.m #son svg,body.m #pause svg{width:56px;height:56px}
 body.m.hopen #son,body.m.hopen #pause{opacity:0;visibility:hidden;pointer-events:none}
-body.m #prev,body.m #next{width:130px;height:86px;border-radius:22px;top:calc(var(--sh) - 190px)}
-body.m #prev{left:40px}body.m #next{left:910px}
+body.m #prev,body.m #next{width:130px;height:86px;border-radius:22px;top:calc(var(--sh) - 186px)}
+body.m #prev{left:40px}body.m #next{left:190px}
 body.m #prev svg,body.m #next svg{width:56px;height:34px}
 body.m #lastProject{left:40px;width:1000px;height:360px;top:calc(var(--sh) - 520px);border-radius:40px;padding:0}
 body.m #lastProject .lp1{left:44px;top:44px;font-size:36px}
@@ -291,7 +291,7 @@ body.m .win .wbar .wx svg{width:30px;height:30px}
 body.m .ytplay{width:170px;height:170px;margin:-85px 0 0 -85px}
 body.m .ytplay svg{width:60px;height:60px}
 body.m .ytlink{font-size:26px;padding:16px 24px;border-radius:18px;right:24px;bottom:24px}
-body.m #infoPanel,body.m #contactPanel{left:40px;right:auto;top:210px;width:1000px;padding:110px 56px 64px;border-radius:44px}
+body.m #infoPanel,body.m #contactPanel{left:40px;right:auto;top:270px;width:1000px;padding:110px 56px 64px;border-radius:44px}
 body.m.ov-info.ov-contact #contactPanel{top:calc(210px + var(--ih) + 40px)}
 body.m #infoPanel h2{font-size:34px;line-height:56px;margin-bottom:36px}
 body.m #infoPanel p{font-size:34px;line-height:60px}
@@ -626,8 +626,8 @@ S.projects.forEach(function(p){
   var inner=document.createElement("div");inner.className="inner";sec.appendChild(inner);
 
   if(MOB){
-    var ow=p.win,ny=210+p.text.length*66+50;
-    p.textPos={x:40,y:210};
+    var ow=p.win,ny=270+p.text.length*66+50;
+    p.textPos={x:40,y:270};
     p.win={x:40,y:ny,w:1000,h:Math.round(1000*ow.h/ow.w),r:20,bar:72};
   }
   var t=document.createElement("div");t.className="ptext";t.style.left=p.textPos.x+"px";t.style.top=p.textPos.y+"px";
