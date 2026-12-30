@@ -93,11 +93,11 @@ body[data-bg="image"] #bgVideo{opacity:0}
 .page .inner{position:relative;width:1920px}
 
 /* ---------- Header ---------- */
-#header{position:absolute;left:30px;top:22px;width:645px;height:81px;z-index:20;
+#header{position:absolute;left:var(--ml,30px);top:22px;width:645px;height:81px;z-index:20;
   transition:opacity .35s ease,transform .35s ease,filter .35s ease}
 #header.hide{opacity:0;transform:translateY(-28px);filter:blur(6px);pointer-events:none}
 /* Menu déroulant (remplace le header quand on descend dans une page) */
-#menuBtn{position:absolute;left:30px;top:24px;width:56px;height:56px;border-radius:15px;z-index:21;display:flex;align-items:center;justify-content:center;
+#menuBtn{position:absolute;left:var(--ml,30px);top:24px;width:56px;height:56px;border-radius:15px;z-index:21;display:flex;align-items:center;justify-content:center;
   background:var(--glass);box-shadow:inset 0 0 0 1px var(--glass-line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   opacity:0;transform:translateY(-14px);filter:blur(6px);pointer-events:none;visibility:hidden;
   transition:opacity .35s ease,transform .35s ease,filter .35s ease,background var(--ease-hover),visibility 0s linear .35s}
@@ -123,7 +123,7 @@ body[data-bg="image"] #bgVideo{opacity:0}
   background:var(--glass);box-shadow:inset 0 0 0 1px var(--glass-line);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   transition:background var(--ease-hover),transform var(--ease-hover),opacity .3s ease,visibility 0s}
-#son{left:1828px;top:34px}#pause{left:1739px;top:34px}
+#son{left:calc(var(--mr,1890px) - 62px);top:34px}#pause{left:calc(var(--mr,1890px) - 151px);top:34px}
 #prev,#next{top:972px}#prev{left:94px}#next{left:1775px}
 #son:hover,#pause:hover,#prev:hover,#next:hover{background:var(--glass-hover);transform:translateY(-1px)}
 #son svg,#pause svg{width:30px;height:30px;overflow:visible;fill:var(--son-color);color:var(--son-color)}
@@ -444,10 +444,11 @@ var scale=1,KK=1;
 /* ---------- Mise à l'échelle ---------- */
 function fit(){
   if(MOB){scale=innerWidth/1080;stage.style.width="1080px";stage.style.height=SH+"px";stage.style.setProperty("--sh",SH+"px");stage.style.setProperty("--ih","800px");
-    stage.style.transform="scale("+scale+")";return}
+    stage.style.transform="scale("+scale+")";stage.style.removeProperty("--ml");stage.style.removeProperty("--mr");return}
   scale=Math.min(innerWidth/1920,innerHeight/1080);
   var w=1920*scale,h=1080*scale;
   stage.style.transform="translate("+((innerWidth-w)/2)+"px,"+((innerHeight-h)/2)+"px) scale("+scale+")";
+  var ox=(innerWidth-w)/2;stage.style.setProperty("--ml",((30-ox)/scale).toFixed(2)+"px");stage.style.setProperty("--mr",((innerWidth-ox-30)/scale).toFixed(2)+"px");
   KK=Math.max(2/3,Math.min(4/3,scale))/scale;stage.style.setProperty("--k",KK.toFixed(4));
 }
 addEventListener("resize",fit);fit();
