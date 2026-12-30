@@ -101,6 +101,7 @@ FOND DE LA PAGE WORK
 - v40 : correction de l'ouverture des pages Info / Contact : plus de flou animé sur toute la page (il cassait le verre dépoli des panneaux et créait des blocs / textes doublés) ; les pages font un simple fondu.
 - v41 : les panneaux Info / Contact apparaissent avec l'animation de l'en-tête (flou -> net, glissement vers le haut, 0,55 s) sans délai ; la page reste à 100 % pour que le flou de verre soit présent dès la première image (plus de flou qui arrive en second).
 - v42 : nouveau fond d'accueil "bureau_xray_v324.jpg" (réglage "homeBg" dans site.js) sur ordinateur et sur mobile (le réglage "homeBgMobile" n'est plus utilisé ; le remettre dans site.js pour avoir une image différente sur mobile).
+- v51 : PC : page Work = 3 vignettes visibles à la fois (précédente, centrale, suivante) ; texte "ALL RIGHTS RESERVED" à 30 px du bord gauche et du bas de l'écran, comme l'en-tête.
 - v50 : PC : en-tête et boutons pause/son à 30 px fixes du bord de l'écran, quelle que soit la résolution (1080p, 1440p, ultra-large).
 - v49 : PC : marges identiques pour l'en-tête et les boutons pause/son (30 px) ; texte de taille réelle constante entre 10 et 20 px (le reste reste proportionnel à la fenêtre) ; fond flou de la page Work précalculé et défilement des cartes allégé (moins de GPU).
 - v48 : version mobile : en-tête et carrés descendus (top 36 px), marges gauche/droite de 15 px ; boutons pause et son en bas à droite, flèches ◀◀ ▶▶ en bas à gauche ; contenu des pages projet et panneaux Info/Contact décalé vers le bas d'autant.
