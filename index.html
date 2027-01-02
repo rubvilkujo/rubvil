@@ -272,6 +272,7 @@ body.m #menuBtn svg{width:50px;height:50px}
 body.m #son,body.m #pause{width:130px;height:88px;border-radius:22px;top:calc(var(--sh) - 188px)}
 body.m #son{left:910px}body.m #pause{left:760px}
 body.m #son svg,body.m #pause svg{width:56px;height:56px}
+body.m[data-hb="1"] #pause{opacity:0;visibility:hidden;pointer-events:none}
 body.m.hopen #son,body.m.hopen #pause{opacity:0;visibility:hidden;pointer-events:none}
 body.m #prev,body.m #next{width:130px;height:86px;border-radius:22px;top:calc(var(--sh) - 186px)}
 body.m #prev{left:40px}body.m #next{left:190px}
@@ -740,7 +741,7 @@ function applyBg(id){
     if(typeof syncUI==="function")syncUI();
     return;
   }
-  bgId=id;body.dataset.nov="";
+  bgId=id;body.dataset.nov="";body.dataset.hb=id==="home"?"1":"";
   var wp=S.projects.filter(function(x){return x.id===id})[0];   // projet avec le fond flou de la page Work (workBg)
   body.dataset.wkp=wp&&wp.workBg?"1":"";
   if(wp&&wp.workBg){body.dataset.veil=wp.veil?"1":"0";wkLayers.forEach(function(L,i){L.el.classList.toggle("on",cfCards[i].p.id===id)})}
@@ -900,7 +901,7 @@ pauseBtn.onclick=function(){setPaused(!isPaused(target()))};
 var dn=null;
 stage.addEventListener("pointerdown",function(e){dn={x:e.clientX,y:e.clientY}});
 stage.addEventListener("click",function(e){
-  if(current==="info"||current==="contact"||busy)return;
+  if(performance.now()-autoAt<600||isMob()||current==="info"||current==="contact"||busy)return;   // mobile : pas de pause en touchant l'écran
   if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)>6)return;
   var t=e.target;
   if(t.closest&&t.closest("button,a,.card,.win,.gal,.ptext,#infoPanel,#contactPanel,#header,#modal,.cfcap,#cfCap"))return;
@@ -908,6 +909,16 @@ stage.addEventListener("click",function(e){
   setPaused(!isPaused(target()));
 });
 setMuted(true);   // muet au chargement
+/* lecture automatique de la vidéo d'accueil : relance si le navigateur l'a bloquée (économie d'énergie, onglet en arrière-plan) et au premier geste */
+var autoAt=0;
+function ensurePlay(){
+  if(body.dataset.bg!=="video"||userPaused||!video.paused||document.hidden)return;
+  autoAt=performance.now();var r=video.play();if(r&&r.catch)r.catch(function(){});
+}
+["canplay","loadeddata"].forEach(function(ev){video.addEventListener(ev,ensurePlay)});
+document.addEventListener("visibilitychange",ensurePlay);addEventListener("pageshow",ensurePlay);addEventListener("focus",ensurePlay);
+["pointerdown","touchstart","keydown","wheel","scroll"].forEach(function(ev){addEventListener(ev,ensurePlay,{passive:true,capture:true})});
+setTimeout(ensurePlay,300);setTimeout(ensurePlay,1500);
 
 /* ---------- Pop-up contact ---------- */
 var modal=$("#modal"),lastFocus=null;
@@ -958,7 +969,7 @@ S.projects.forEach(function(p){
 var start=(location.hash||"").replace(/^#\//,"");
 /* ---------- Effet thermique (fond de la page d'accueil, conservé sous Info / Contact) ---------- */
 (function(){
-  if(S.thermal===false)return;   // trainée désactivée dans site.js (thermal: false) ; mettre true pour la remettre
+  if(S.thermal===false||isMob())return;   // trainée désactivée dans site.js (thermal: false) ; mettre true pour la remettre
   var cv=$("#thermal"),ctx=cv.getContext("2d"),W,H,GW,GH,heat,hc,hx,hd,tc,tcx,ox=0,oy=0,mx=-1,my=-1,px=-1,py=-1;
   var R=8*4/3,STR=.85,DEC=.88,DESAT=.55;
   function lerp(st,t){t=t<0?0:t>1?1:t;for(var i=1;i<st.length;i++){if(t<=st[i][0]){var a=st[i-1],b=st[i],k=(t-a[0])/(b[0]-a[0]);return[a[1][0]+(b[1][0]-a[1][0])*k,a[1][1]+(b[1][1]-a[1][1])*k,a[1][2]+(b[1][2]-a[1][2])*k]}}return st[st.length-1][1]}
