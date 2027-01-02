@@ -87,30 +87,34 @@ FOND DE LA PAGE WORK
 - Les fichiers de media/projets/<id>/galerie/ peuvent être des vidéos (mp4, webm, mov, m4v) : elles tournent en boucle, muettes.
 - Page Info : elle garde le fond de la page précédente. Texte dans site.js (info.title / text / location).
 - Page Contact (v27) : panneau à droite, liens Instagram et email (site.js : info.instagram, instagramUrl, email). Info et Contact peuvent être ouverts ensemble ; chaque croix ferme son panneau.
-- v28 : onglets actifs en blanc translucide partout ; croix dans la barre de la vignette du haut de chaque page projet (retour à la page Work).
-- v30 : vignettes 16:9 de Work à 80 % (work: w 679, h 382 dans site.js) ; croix des pages projet -> page Work.
-- v31 : boutons pause/son masqués sur Work (images fixes) et partout où ils sont inutiles.
-- v32 : version mobile (portrait) automatique ; en-tête masqué, ouvert par le bouton 4 carrés. Sur ordinateur, rien ne change.
-- v33 : textes à 17 px (copyright 15 px), page Info en majuscules avec présentation, Services et titres en gras.
-- v34 : voile gris sur les fonds très clairs (Break That / Di-meh sur Work et Info) ; pour un autre fond clair, ajouter veil: true au projet dans site.js.
-- v35 : textes à 15 px ; barre INFO / CONTACT (titre + croix) sur les panneaux, déplaçables à la souris/au doigt ; phrase « I spent years… » retirée.
-- v36 : Info et Contact remis comme en v34 (sans barre ni déplacement) ; titre Info "RUBEN VILMEN" ; correction de la vignette cachée qui clignotait en revenant sur Work.
-- v37 : les pages Break That et S3XY reprennent le fond flou de leur vignette sur Work (option workBg dans site.js, voile gris inclus pour Break That).
-- v38 : nouvel effet "thermique" sur tous les fonds (traînée granuleuse qui suit la souris ou le doigt, dessinée sous les pages) ; fond de la page d'accueil = image bureau_xray_v323 (réglage "homeBg" dans site.js, supprime la ligne pour remettre la vidéo) ; effet optimisé (ne dessine que la zone chaude, demi-résolution automatique si la machine est lente, désactivé si "réduire les animations").
-- v39 : animation d'ouverture (réglage "intro" dans site.js, "" pour la retirer) : fond gris #8a8b96 avec points et grain pendant 0,2 s, l'image arrive en fondu (0,5 s), l'en-tête apparaît comme les éléments des autres pages et la mention de copyright s'écrit ; jouée une fois par session, attend le vrai chargement de l'image (4 s maximum), sautée si l'on ouvre directement une autre page, avec "réduire les animations", en économie de données ou en 2G. Trainée thermique retirée (réglage "thermal" dans site.js, true pour la remettre). Pied de page commun à Accueil / Info / Contact : il ne s'anime plus d'une page à l'autre. Mobile (portrait) : fond d'accueil "bureau_xray_v323mobile.jpg" (réglage "homeBgMobile"), simplement recadré ("bgStretch" : 0 = sans déformation, 0.25 = légèrement étiré). Chargement plus rapide (image du fond en priorité, miniature floue, autres médias après le fond) et mode léger automatique sur machine faible ou connexion lente (sans flou animé).
-- v40 : correction de l'ouverture des pages Info / Contact : plus de flou animé sur toute la page (il cassait le verre dépoli des panneaux et créait des blocs / textes doublés) ; les pages font un simple fondu.
-- v41 : les panneaux Info / Contact apparaissent avec l'animation de l'en-tête (flou -> net, glissement vers le haut, 0,55 s) sans délai ; la page reste à 100 % pour que le flou de verre soit présent dès la première image (plus de flou qui arrive en second).
-- v42 : nouveau fond d'accueil "bureau_xray_v324.jpg" (réglage "homeBg" dans site.js) sur ordinateur et sur mobile (le réglage "homeBgMobile" n'est plus utilisé ; le remettre dans site.js pour avoir une image différente sur mobile).
+- v56 : Break That et S3XY : recadrage des images carte.jpg et fenetre.jpg (plus de trait sombre sur le bord gauche, ni en bas pour S3XY).
+- v55 : effet thermique agrandi d'un tiers (rayon de la trace x 4/3, réglage R dans index.html).
+- v54 : effet thermique remis (site.js : thermal: true).
+- v53 : fond d'accueil = vidéo media/fond/fond.mp4 (PC et mobile, poster.jpg avant le démarrage). Anciens fonds en image supprimés (fichiers et réglages homeBg / homeBgMobile / homeBgThumb / bgStretch retirés de site.js).
 - v52 : pages projet PC : texte du bas entier (plus coupé à gauche) à 30 px du bord, avec plus d'espace sous lui pour ne pas passer derrière les boutons ◀◀ ▶▶ ; galeries Break That (5 images) et Rombaut (3 images).
 - v51 : PC : page Work = 3 vignettes visibles à la fois (précédente, centrale, suivante) ; texte "ALL RIGHTS RESERVED" à 30 px du bord gauche et du bas de l'écran, comme l'en-tête.
 - v50 : PC : en-tête et boutons pause/son à 30 px fixes du bord de l'écran, quelle que soit la résolution (1080p, 1440p, ultra-large).
 - v49 : PC : marges identiques pour l'en-tête et les boutons pause/son (30 px) ; texte de taille réelle constante entre 10 et 20 px (le reste reste proportionnel à la fenêtre) ; fond flou de la page Work précalculé et défilement des cartes allégé (moins de GPU).
 - v48 : version mobile : en-tête et carrés descendus (top 36 px), marges gauche/droite de 15 px ; boutons pause et son en bas à droite, flèches ◀◀ ▶▶ en bas à gauche ; contenu des pages projet et panneaux Info/Contact décalé vers le bas d'autant.
 - v47 : page projet Rombaut : fond flou de sa carte (comme Break That et S3XY) au lieu de la vidéo de fond générale (bg: "plain", workBg: true dans site.js).
-- v46 : fond mobile de l'accueil remis sur media/fond/bureau_iphone_v38.jpg (retour à la v38 ; la v39 est retirée).
-- v45 : fonds de la page d'accueil : PC = media/fond/bureau_xray_v323_saturation.jpg (16:9), mobile = media/fond/bureau_iphone_v39.jpg (portrait, sans déformation). Réglages homeBg / homeBgMobile dans site.js.
+- v46 : fond mobile de l'accueil (retour à l'image précédente).
+- v45 : fonds d'accueil en images (PC 16:9 et mobile portrait), remplacés depuis par la vidéo fond.mp4.
 - v44 : textes des pages projet (Break That, Work) : ajout de color-scheme: dark (empêche le navigateur d'assombrir le texte en mode sombre) et texte forcé en blanc avec une très légère ombre.
 - v43 : sécurité. Ajout d'une politique de sécurité (CSP) et d'une règle de referrer dans index.html, et du fichier _headers (en-têtes complets pour Cloudflare ; ignoré par GitHub Pages).
+- v42 : nouveau fond d'accueil en image (remplacé depuis par la vidéo fond.mp4).
+- v41 : les panneaux Info / Contact apparaissent avec l'animation de l'en-tête (flou -> net, glissement vers le haut, 0,55 s) sans délai ; la page reste à 100 % pour que le flou de verre soit présent dès la première image (plus de flou qui arrive en second).
+- v40 : correction de l'ouverture des pages Info / Contact : plus de flou animé sur toute la page (il cassait le verre dépoli des panneaux et créait des blocs / textes doublés) ; les pages font un simple fondu.
+- v39 : animation d'ouverture (réglage "intro" dans site.js, "" pour la retirer) : fond gris #8a8b96 avec points et grain pendant 0,2 s, l'image arrive en fondu (0,5 s), l'en-tête apparaît comme les éléments des autres pages et la mention de copyright s'écrit ; jouée une fois par session, attend le vrai chargement de l'image (4 s maximum), sautée si l'on ouvre directement une autre page, avec "réduire les animations", en économie de données ou en 2G. Trainée thermique retirée (réglage "thermal" dans site.js, true pour la remettre). Pied de page commun à Accueil / Info / Contact : il ne s'anime plus d'une page à l'autre. Mobile (portrait) : fond d'accueil l'ancien fond (réglage "homeBgMobile"), simplement recadré ("bgStretch" : 0 = sans déformation, 0.25 = légèrement étiré). Chargement plus rapide (image du fond en priorité, miniature floue, autres médias après le fond) et mode léger automatique sur machine faible ou connexion lente (sans flou animé).
+- v38 : nouvel effet "thermique" sur tous les fonds (traînée granuleuse qui suit la souris ou le doigt, dessinée sous les pages) ; fond de la page d'accueil en image (remplacé depuis par la vidéo); effet optimisé (ne dessine que la zone chaude, demi-résolution automatique si la machine est lente, désactivé si "réduire les animations").
+- v37 : les pages Break That et S3XY reprennent le fond flou de leur vignette sur Work (option workBg dans site.js, voile gris inclus pour Break That).
+- v36 : Info et Contact remis comme en v34 (sans barre ni déplacement) ; titre Info "RUBEN VILMEN" ; correction de la vignette cachée qui clignotait en revenant sur Work.
+- v35 : textes à 15 px ; barre INFO / CONTACT (titre + croix) sur les panneaux, déplaçables à la souris/au doigt ; phrase « I spent years… » retirée.
+- v34 : voile gris sur les fonds très clairs (Break That / Di-meh sur Work et Info) ; pour un autre fond clair, ajouter veil: true au projet dans site.js.
+- v33 : textes à 17 px (copyright 15 px), page Info en majuscules avec présentation, Services et titres en gras.
+- v32 : version mobile (portrait) automatique ; en-tête masqué, ouvert par le bouton 4 carrés. Sur ordinateur, rien ne change.
+- v31 : boutons pause/son masqués sur Work (images fixes) et partout où ils sont inutiles.
+- v30 : vignettes 16:9 de Work à 80 % (work: w 679, h 382 dans site.js) ; croix des pages projet -> page Work.
+- v28 : onglets actifs en blanc translucide partout ; croix dans la barre de la vignette du haut de chaque page projet (retour à la page Work).
 - Page Work (v27) : carrousel plat, croix sur la vignette sélectionnée pour revenir à l'accueil.
 - Clic sur une zone vide du fond (Work, accueil, page Rombaut, Insomnia) = pause / lecture de la vidéo de fond.
 - Insomnia : les vidéos (fenêtre et galerie) démarrent au clic (champ clickPlay dans site.js).

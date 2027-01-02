@@ -960,7 +960,7 @@ var start=(location.hash||"").replace(/^#\//,"");
 (function(){
   if(S.thermal===false)return;   // trainée désactivée dans site.js (thermal: false) ; mettre true pour la remettre
   var cv=$("#thermal"),ctx=cv.getContext("2d"),W,H,GW,GH,heat,hc,hx,hd,tc,tcx,ox=0,oy=0,mx=-1,my=-1,px=-1,py=-1;
-  var R=8,STR=.85,DEC=.88,DESAT=.55;
+  var R=8*4/3,STR=.85,DEC=.88,DESAT=.55;
   function lerp(st,t){t=t<0?0:t>1?1:t;for(var i=1;i<st.length;i++){if(t<=st[i][0]){var a=st[i-1],b=st[i],k=(t-a[0])/(b[0]-a[0]);return[a[1][0]+(b[1][0]-a[1][0])*k,a[1][1]+(b[1][1]-a[1][1])*k,a[1][2]+(b[1][2]-a[1][2])*k]}}return st[st.length-1][1]}
   var T=[[0,[150,75,25]],[.1,[190,95,28]],[.26,[246,192,62]],[.4,[250,142,60]],[.55,[245,72,92]],[.7,[226,42,150]],[.85,[132,62,222]],[1,[62,92,242]]];
   var LT=[];for(var i=0;i<256;i++){var c=lerp(T,i/255),L=c[0]*.3+c[1]*.59+c[2]*.11;LT.push([c[0]+(L-c[0])*DESAT,c[1]+(L-c[1])*DESAT,c[2]+(L-c[2])*DESAT])}

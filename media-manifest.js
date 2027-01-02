@@ -1,7 +1,7 @@
-/* Fichier genere automatiquement par mettre-a-jour - ne pas modifier a la main. */
+﻿/* Fichier genere automatiquement par mettre-a-jour - ne pas modifier a la main. */
 window.MANIFEST = {
     "fond":  "media/fond/fond.mp4",
-    "poster":  "media/fond/poster.jpg",
+    "poster":  "",
     "projets":  {
                     "break-that":  {
                                        "carte":  "media/projets/break-that/carte.jpg",
@@ -13,8 +13,7 @@ window.MANIFEST = {
                                                        "01.jpg",
                                                        "02.jpg",
                                                        "03.jpg",
-                                                       "04.jpg",
-                                                       "05.jpg"
+                                                       "04.jpg"
                                                    ]
                                    },
                     "rombaut":  {
